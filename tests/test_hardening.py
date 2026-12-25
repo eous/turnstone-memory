@@ -12,8 +12,12 @@ from test_publication import MEMORY, SOURCE, TEXT, RepositoryTest
 TOKEN = "gh" + "p_" + "A" * 36
 
 
-def memory(name: str, body: str) -> str:
-    return f"---\nname: {name}\ndescription: {name} lesson\nmetadata:\n  type: project\n---\n\n{body}\n"
+def memory(name: str, body: str, description: str = "") -> str:
+    description = description or f"{name} lesson"
+    return (
+        f"---\nname: {name}\ndescription: {description}\nmetadata:\n  type: project\n---\n\n"
+        f"{body}\n"
+    )
 
 
 class IndexTests(RepositoryTest):
@@ -50,6 +54,51 @@ class IndexTests(RepositoryTest):
             result = self.index("--check")
             self.assertEqual(result.returncode, 1, repr(char))
             self.assertIn("control bytes", result.stdout)
+
+    def fill(self, count: int, description: str = ""):
+        for n in range(count):
+            name = f"project_note_{n:03}"
+            self.write(
+                f"collections/turnstone/{name}.md", memory(name, "Body.", description)
+            )
+
+    def over_budget(self):
+        """Generate and check an index that is over its budget; return its (bytes, lines)."""
+        # The refresh hooks run the plain generator at session start, and what it prints
+        # reaches the session, so only --check reports an index that is over its budget.
+        generated = self.index()
+        self.assertEqual(generated.returncode, 0)
+        self.assertEqual(generated.stdout, "")
+        index = (self.repo / "collections/turnstone/MEMORY.md").read_text()
+        size, lines = len(index.encode()), index.count("\n")
+        checked = self.index("--check")
+        self.assertEqual(checked.returncode, 0)
+        self.assertIn(
+            "warning: turnstone/MEMORY.md is over its size budget"
+            f" ({size} of 22000 bytes, {lines} of 180 lines)",
+            checked.stdout,
+        )
+        return size, lines
+
+    def test_index_over_its_line_budget_warns_from_check_only(self):
+        self.fill(185)
+        size, lines = self.over_budget()
+        self.assertGreater(lines, 180)
+        self.assertLess(size, 22000)
+
+    def test_index_over_its_byte_budget_warns_from_check_only(self):
+        # Under the 200 characters at which a description draws a warning of its own.
+        self.fill(130, "d" * 180)
+        size, lines = self.over_budget()
+        self.assertGreater(size, 22000)
+        self.assertLess(lines, 180)
+
+    def test_index_within_its_budget_draws_no_warning(self):
+        self.fill(20)
+        self.assertEqual(self.index().stdout, "")
+        checked = self.index("--check")
+        self.assertEqual(checked.returncode, 0)
+        self.assertEqual(checked.stdout, "")
 
 
 class ScannerTests(RepositoryTest):
