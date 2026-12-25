@@ -50,8 +50,10 @@ your personal memory.
 
 To configure both coding agents, use `--agent both`. See the
 [memory documentation](https://code.claude.com/docs/en/memory) for local instruction discovery
-and auto-memory behavior. The generator warns before an index reaches the auto-memory limit
-of 200 lines or 25 KB.
+and auto-memory behavior. `scripts/index.py --check` warns when an index is over its size
+budget, because every session is told to read the whole index. The budget also sits below the
+200 lines or 25 KB at which Claude Code cuts off a `MEMORY.md` that it loads as auto-memory.
+That cut-off does not apply to the setup above, which has sessions read the index as a file.
 
 ### Turnstone
 

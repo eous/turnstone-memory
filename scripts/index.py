@@ -11,6 +11,9 @@ hub_*.md links to are listed through that hub instead, keeping the index short.
     index.py            write the indexes in every collection
     index.py --stdout   print the shared index instead of writing
     index.py --check    validate frontmatter, names and links; exit 1 on errors
+
+Only --check warns when an index is over its size budget. The plain run prints nothing on
+success, because the refresh hooks run it at session start and their output reaches the session.
 """
 
 from __future__ import annotations
@@ -40,8 +43,11 @@ CONTROL = frozenset(
 )
 # Consumers that show one line per memory display the description itself.
 DESCRIPTION_WARN_CHARS = 200
-# Claude Code loads only the first 200 lines or 25KB of MEMORY.md and drops the rest
-# silently; warn with headroom so growth shows up before truncation does.
+# A size budget for the index, which every session is told to read from top to bottom. It
+# also sits below the first 200 lines or 25KB, where Claude Code cuts off a MEMORY.md that it
+# loads as auto-memory and drops the rest silently. That cut-off matters only where a
+# collection is used as an auto-memory directory: sessions set up by setup.py are told to read
+# the index as a file.
 INDEX_WARN_BYTES = 22_000
 INDEX_WARN_LINES = 180
 SECTIONS = {
@@ -203,8 +209,9 @@ def size_warning(collection: Path, text: str) -> str | None:
     if size <= INDEX_WARN_BYTES and lines <= INDEX_WARN_LINES:
         return None
     return (
-        f"warning: {collection.name}/{INDEX} is {size} bytes, {lines} lines; Claude Code loads only"
-        " 25KB or 200 lines: move older memories into a hub or shorten descriptions"
+        f"warning: {collection.name}/{INDEX} is over its size budget ({size} of"
+        f" {INDEX_WARN_BYTES} bytes, {lines} of {INDEX_WARN_LINES} lines) for an index that"
+        " every session is told to read: move older memories into a hub or shorten descriptions"
     )
 
 
@@ -289,9 +296,6 @@ def main() -> int:
             write_atomically(
                 collection / LOCAL / INDEX, render_local(collection, local)
             )
-        warning = size_warning(collection, text)
-        if warning:
-            print(warning)
     return 0
 
 
