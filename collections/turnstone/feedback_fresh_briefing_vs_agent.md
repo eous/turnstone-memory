@@ -13,11 +13,10 @@ dev-DB validation) — prefer a **fresh session + a continuation brief** over de
 an implementer agent. (Confirmed 2026-06-03 on the #5.5 dead-column drop.)
 
 **Why:** an agent can't make the judgment calls (e.g. "is this column actually dead?"),
-can't complete the human-gated step, can't recursively delegate, and tends to rush exactly
-the symmetry/correctness parts that bite — and reviewing its both-backends output still
-lands on the orchestrating session's (often already-heavy) context. A fresh session gets
-full budget for code → test-DB validation → review, and the dev-DB run stays the human gate
-either way.
+can't complete the human-gated step, and tends to rush exactly the symmetry/correctness
+parts that bite — and reviewing its both-backends output still lands on the orchestrating
+session's (often already-heavy) context. A fresh session gets full budget for code →
+test-DB validation → review, and the dev-DB run stays the human gate either way.
 
 **How to apply:** write the continuation brief WHILE the findings are live (the non-obvious
 discoveries are what a cold start misses); hand the user the brief text directly (they may

@@ -4,7 +4,7 @@ description: "code-review Workflow hangs at synthesis, or a healthy run reports 
 metadata: 
   node_type: memory
   type: reference
-  modified: 2026-08-03T01:09:54.403Z
+  modified: 2026-12-25T01:20:30.000Z
 ---
 
 The local `code-review` Workflow (`Workflow({name:"code-review", args:"max …"})`) runs the finders + an independent verifier reliably, but its FINAL structured-synthesis stage is flaky — observed twice on one small diff: once a mid-generation hang (status stuck "running", no completion notification), once `TelemetrySafeError: StructuredOutput retry cap (5) exceeded`. The crash is the **forced output schema** on that last stage, not the agents themselves.
@@ -20,7 +20,7 @@ empty run. Working extractors:
 - `candidates`: `{file, line, summary, failure_scenario}` (one finder finding each).
 - `verdicts`: `{index, verdict (CONFIRMED|PLAUSIBLE|REFUTED), evidence}`. **`index` is BATCH-LOCAL** — the verifier runs one agent per file:line group and indices restart per group, so do NOT pair candidates↔verdicts by a global index. Correlate via the `evidence` text, which names the candidate's file:line and restates the claim.
 
-Finish the pipeline by invoking the stage agents **directly via the Agent tool** — `code-review-dedupe` (merge / drop-refuted / severity; have it Write its JSON to scratchpad) → `code-review-sanity` (re-validate each finding against current source, render the markdown report). Direct invocation returns free-form text and does NOT force the schema that crashes the workflow, so it completes. An `implementer` agent then applies the sanity report. The dedupe stage does real reconciliation — it refuted several of my own concerns (server-capped 429 Retry-After; per-ws Pane architecture defeating a tab-switch DELETE mis-target).
+Finish the pipeline by invoking the stage agent **directly via the Agent tool** — `code-review-sanity` (merge / drop-refuted / severity, re-validate each finding against current source, render the markdown report). Direct invocation returns free-form text and does NOT force the schema that crashes the workflow, so it completes. An `implementer` agent then applies the sanity report. The merge does real reconciliation — in the 2026-06-26 recovery it was a separate `code-review-dedupe` agent (folded into sanity on 2026-10-12), and it refuted several of my own concerns (server-capped 429 Retry-After; per-ws Pane architecture defeating a tab-switch DELETE mis-target).
 
 **Resume gotcha:** `Workflow({scriptPath, resumeFromRunId})` cache-hits only with the SAME `args`. Omit `args` and every finder prompt changes → full re-run from scratch, AND it reuses the run dir, polluting that journal with a second run's results.
 
