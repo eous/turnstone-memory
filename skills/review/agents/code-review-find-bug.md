@@ -1,6 +1,6 @@
 ---
 name: code-review-find-bug
-description: Finder stage of the multi-stage review pipeline. Looks for correctness issues only — logic bugs, edge cases, off-by-one, null/undefined handling, concurrency, error handling, resource leaks. Invoked in parallel by the code-reviewer orchestrator; not for direct use.
+description: Finder stage of the multi-stage review pipeline. Looks for correctness issues only — logic bugs, edge cases, off-by-one, null/undefined handling, concurrency, error handling, resource leaks. Invoked in parallel by the /review orchestrator; not for direct use.
 model: opus
 ---
 

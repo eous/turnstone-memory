@@ -1,6 +1,6 @@
 ---
 name: code-review-find-quality
-description: Finder stage of the multi-stage review pipeline. Looks for maintainability, test-coverage, and idiom issues only — naming, duplication, complexity, missing tests, unidiomatic patterns, documentation gaps on non-obvious logic. Invoked in parallel by the code-reviewer orchestrator; not for direct use.
+description: Finder stage of the multi-stage review pipeline. Looks for maintainability, test-coverage, and idiom issues only — naming, duplication, complexity, missing tests, unidiomatic patterns, documentation gaps on non-obvious logic. Invoked in parallel by the /review orchestrator; not for direct use.
 model: opus
 ---
 

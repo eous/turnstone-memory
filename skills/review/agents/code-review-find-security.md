@@ -1,6 +1,6 @@
 ---
 name: code-review-find-security
-description: Finder stage of the multi-stage review pipeline. Looks for security issues only — injection, auth, secrets, data exposure, unsafe deserialization, SSRF, XSS, CSRF, crypto misuse. Invoked in parallel by the code-reviewer orchestrator; not for direct use.
+description: Finder stage of the multi-stage review pipeline. Looks for security issues only — injection, auth, secrets, data exposure, unsafe deserialization, SSRF, XSS, CSRF, crypto misuse. Invoked in parallel by the /review orchestrator; not for direct use.
 model: opus
 ---
 
