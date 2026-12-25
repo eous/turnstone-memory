@@ -6,7 +6,7 @@ description: Multi-stage code review pipeline — 6 parallel finders (bug, secur
 
 Review target: `$ARGUMENTS` — or, if empty, uncommitted changes + last commit.
 
-This is a **top-level command** because sub-agents can't recursively spawn sub-agents via the Agent tool in this harness. Running the pipeline from here lets Claude spawn the finders, verify and sanity stages as parallel / serial Agent calls.
+This is a **top-level command**. Running the pipeline from here lets Claude spawn the finders, verify and sanity stages as parallel / serial Agent calls.
 
 ## Pipeline
 
@@ -158,4 +158,4 @@ If sanity itself errored or returned nothing, fall back to a minimal report buil
 
 The `code-reviewer` agent still exists in `~/.claude/agents/` as a single-agent fallback for callers (other agents, legacy call sites) that invoke it by name. Those callers get the old single-pass behavior — which is fine, just less robust.
 
-When a human invokes `/review`, we want the full multi-stage pipeline, and running it from the top-level scope is the only way to spawn the finders in parallel given the "agents can't spawn agents" constraint in this harness.
+When a human invokes `/review`, we want the full multi-stage pipeline, run from the top-level scope.
