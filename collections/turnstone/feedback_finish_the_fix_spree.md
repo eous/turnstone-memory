@@ -4,7 +4,7 @@ description: "Bug-fix branch (the maintainer 2026-09-05, mid-#1099): one review 
 metadata:
   node_type: memory
   type: feedback
-  modified: 2026-10-20T05:47:56.000Z
+  modified: 2026-12-25T01:20:30.000Z
 ---
 
 The maintainer, 2026-09-05, mid-#1099: this was the longest multi-session bug-fix spree the project
@@ -28,15 +28,15 @@ pre-existing problems found in review go untracked.
   ship only after a clean review round with no correctness findings).  When the one round returns
   correctness findings and their fixes change behaviour (a latch moved, a guard deleted, bounds
   added), the fix round gets its own unprimed round before the push; a round that returns only
-  quality items ships.  Run the full pipeline EVERY round, before any fix: finders, verify, dedupe,
-  sanity.  No exceptions for findings that look self-evident or for late rounds (the maintainer had
-  to say it twice on 2026-09-19 that sanity is the minimum, the second time when I started editing
-  straight from round-4 finder reports).  Verify and sanity also refute: on #1188 they refuted four
-  finder claims across four rounds and caught a wrong remedy (a ratio band that broke pinned
-  calibrations) before it was written.  The `/code-review high` skill itself is 8 inline angles +
-  dedup with NO verify stage: spawn code-review-verify → code-review-dedupe → code-review-sanity on
-  its JSON output (2026-09-25 OAuth round 3: verify refuted 5 of 8 using measurements handed over as
-  raw facts; sanity confirmed the 3 declines).
+  quality items ships.  Run the full pipeline EVERY round, before any fix: finders, verify, sanity.
+  No exceptions for findings that look self-evident or for late rounds (the maintainer had to say it
+  twice on 2026-09-19 that sanity is the minimum, the second time when I started editing straight
+  from round-4 finder reports).  Verify and sanity also refute: on #1188 they refuted four finder
+  claims across four rounds and caught a wrong remedy (a ratio band that broke pinned calibrations)
+  before it was written.  The `/code-review high` skill itself is 8 inline angles + dedup with NO
+  verify stage: spawn code-review-verify → code-review-sanity on its JSON output (2026-09-25 OAuth
+  round 3: verify refuted 5 of 8 using measurements handed over as raw facts; sanity confirmed the 3
+  declines).
 - Decide design questions the issue leaves open in one pass with the
   simplest bounded option ([[feedback_minimal_scope_first]]); do not iterate
   designs through review rounds.
