@@ -1,6 +1,6 @@
 ---
 name: code-review-find-performance
-description: Finder stage of the multi-stage review pipeline. Looks for performance issues only — N+1 queries, blocking I/O, algorithmic cost, memory growth, missed caching, contention. Invoked in parallel by the code-reviewer orchestrator; not for direct use.
+description: Finder stage of the multi-stage review pipeline. Looks for performance issues only — N+1 queries, blocking I/O, algorithmic cost, memory growth, missed caching, contention. Invoked in parallel by the /review orchestrator; not for direct use.
 model: opus
 ---
 

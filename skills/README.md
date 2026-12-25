@@ -14,12 +14,14 @@ writes the report.
 
 - `review/commands/review.md`: the slash command that orchestrates the pipeline from the top level.
 - `review/agents/`: the six finders and the verify, sweep and sanity agents it launches.
+- `review/agents/code-reviewer.md`: a single-pass reviewer for another agent to launch when the
+  pipeline is more than a change needs. It is not one of the pipeline's stages.
 
 Install them for every project, or copy them into one project's `.claude/` directory instead:
 
 ```sh
 cp skills/review/commands/review.md ~/.claude/commands/
-cp skills/review/agents/code-review-*.md ~/.claude/agents/
+cp skills/review/agents/*.md ~/.claude/agents/
 ```
 
 The security and performance finders each describe Turnstone's own surfaces in a
