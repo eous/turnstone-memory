@@ -12,8 +12,7 @@ A verify stage re-reads the source behind every claim, an optional sweep looks f
 gaps on high-stakes changes, and a single sanity stage merges the findings, checks each fix and
 writes the report.
 
-- `review/commands/review.md`: the slash command that orchestrates the pipeline. It runs at the
-  top level because an agent can't launch other agents.
+- `review/commands/review.md`: the slash command that orchestrates the pipeline from the top level.
 - `review/agents/`: the six finders and the verify, sweep and sanity agents it launches.
 
 Install them for every project, or copy them into one project's `.claude/` directory instead:
